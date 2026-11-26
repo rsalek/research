@@ -16,9 +16,9 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v6
-      - name: Build styled public pages
+      - name: Build styled pages and article index
         run: |
-          node scripts/style-research.mjs
+          sh scripts/build-research.sh
           mkdir -p _site
           cp -- *.html _site/
       - uses: actions/upload-pages-artifact@v4

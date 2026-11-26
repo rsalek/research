@@ -16,12 +16,15 @@ research/
 └── README.md
 ```
 
-Each report is a standalone HTML file linked from `index.html`. Its library card should include:
+Each new report is a standalone HTML file placed beside `index.html`. Include these fields in its HTML head:
 
-- category and publication date;
-- data cut-off;
-- a concise decision-oriented summary;
-- an `Open report` link and GitHub source link.
+```html
+<title>Article title</title>
+<meta name="description" content="Concise decision-oriented summary.">
+<meta name="evidence-cut-off" content="26 November 2026, 14:30 GMT">
+```
+
+The build creates the library card and links it to the article filename. Missing fields fail the build with the filename and field names. The existing curated cards and archive links are preserved.
 
 ## Added reports
 
@@ -36,8 +39,8 @@ Published research uses public sources and is general information, not personali
 
 ## Monitor updates
 
-Keep each dated monitor available. Update the El Niño library card and the latest-monitor link in the original report when a new public monitor is published. Preserve the original report's data cut-off and conclusions. Official climate probabilities and judgmental commodity scenarios must remain clearly labelled.
+Keep each dated monitor available. The index lists each new monitor automatically when it has the required metadata. If the original article links to the latest monitor, update that link in the original article when appropriate. Preserve the original report's data cut-off and conclusions. Official climate probabilities and judgmental commodity scenarios must remain clearly labelled.
 
 ## Public report styling
 
-Use the [BiotechVision public report design](https://github.com/rsalek/reports/blob/main/STYLE.md) and keep new articles as standalone HTML at the root. Run `node scripts/style-research.mjs` for a preview and add the article to `index.html`. GitHub Pages reapplies the shared design before deployment on every push to `main`.
+Use the [BiotechVision public report design](https://github.com/rsalek/reports/blob/main/STYLE.md) and keep new articles as standalone HTML at the root. Run `sh scripts/build-research.sh` for a local preview. GitHub Pages runs the same build on every push to `main`.

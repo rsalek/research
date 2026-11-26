@@ -6,7 +6,7 @@ const wordmark = '<span class="bv-report-wordmark">Biotech<span>Vision</span></s
 const nav = '<nav class="bv-report-back" aria-label="BiotechVision"><a class="bv-home" href="/">' + wordmark + '</a><a href="/research/">Research library</a></nav>';
 
 for (const name of readdirSync(root).filter((file) => file.endsWith(".html") && file !== "index.html")) {
-  const path = new URL(name, root);
+  const path = new URL(encodeURIComponent(name), root);
   const original = readFileSync(path, "utf8");
   if (!/<html\b[^>]*>/i.test(original) || !/<\/head>/i.test(original) || !/<body\b[^>]*>/i.test(original)) {
     throw new Error(`Expected a complete HTML research report in ${name}`);
