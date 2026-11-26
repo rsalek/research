@@ -37,3 +37,7 @@ Published research uses public sources and is general information, not personali
 ## Monitor updates
 
 Keep each dated monitor available. Update the El Niño library card and the latest-monitor link in the original report when a new public monitor is published. Preserve the original report's data cut-off and conclusions. Official climate probabilities and judgmental commodity scenarios must remain clearly labelled.
+
+## Public report styling
+
+Use the [BiotechVision public report design](https://github.com/rsalek/reports/blob/main/STYLE.md) and keep new articles as standalone HTML at the root. Run `node scripts/style-research.mjs` for a preview and add the article to `index.html`. GitHub Pages reapplies the shared design before deployment on every push to `main`.

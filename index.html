@@ -5,72 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Public, evidence-backed research on markets, commodities, technology and other themes.">
   <title>Research Library</title>
-  <style>
-    :root {
-      --ink: #0f172a;
-      --muted: #475569;
-      --paper: #f5f6f8;
-      --surface: #ffffff;
-      --teal: #166534;
-      --teal-soft: #dcfce7;
-      --coral: #b42318;
-      --line: #dfe3e8;
-      --radius: 10px;
-      --max: 1080px;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
-    .nav { border-bottom: 1px solid rgba(16,37,43,.14); background: rgba(244,241,233,.88); }
-    .nav .wrap { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .brand { font-weight: 700; font-size: 1.05rem; }
-    .back { color: var(--teal); font-weight: 700; font-size: .9rem; }
-    .back:hover, .card:hover h2 { color: var(--coral); }
-    .hero { padding: 42px 0 30px; }
-    .eyebrow { color: var(--teal); font-size: .85rem; font-weight: 700; }
-    h1, h2 { letter-spacing: -.03em; line-height: 1.12; }
-    h1 { max-width: 760px; margin: .6rem 0 .9rem; font-size: clamp(2.2rem, 5vw, 3.4rem); }
-    .hero p { max-width: 670px; margin: 0; color: var(--muted); font-size: 1.15rem; }
-    .listing { padding: 12px 0 56px; }
-    .listing-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-    .listing-head h2 { margin: 0; font-size: 1.75rem; }
-    .count { color: var(--muted); font-size: .85rem; }
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
-    .card { display: flex; flex-direction: column; min-height: 290px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .15s ease; }
-    .card:hover { border-color: var(--teal); }
-    .tag { display: inline-block; width: fit-content; padding: .25rem .5rem; border-radius: 6px; background: var(--teal-soft); color: var(--teal); font-size: .75rem; font-weight: 700; }
-    .card h2 { margin: 1rem 0 .65rem; font-size: 1.55rem; }
-    .card p { margin: 0; color: var(--muted); }
-    .meta { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.15rem 0; color: var(--muted); font-size: .78rem; }
-    .meta span { padding: .18rem .45rem; border: 1px solid var(--line); border-radius: 5px; }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 1.4rem; }
-    .card-actions a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; font-weight: 700; }
-    .card-actions .primary { color: #fff; background: var(--ink); border-color: var(--ink); }
-    .card-actions a:hover { border-color: var(--teal); color: var(--teal); }
-    .card-actions .primary:hover { color: #fff; background: var(--teal); }
-    .note { margin-top: 32px; padding: 16px 18px; border-left: 3px solid var(--coral); background: #fff; color: #6d4138; font-size: .9rem; }
-    footer { padding: 28px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
-    @media (max-width: 640px) {
-      .wrap { width: min(100% - 28px, var(--max)); }
-      .hero { padding: 34px 0 24px; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: 0; }
-    }
-  </style>
-    <style>
-      .bv-home { display: inline-flex; align-items: center; flex: 0 0 auto; line-height: 0; text-decoration: none; }
-      .bv-home img { display: block; height: 22px; width: auto; }
-      .bv-home-cluster { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    </style>
+  <link rel="stylesheet" href="/reports/assets/library.css">
     <link rel="icon" href="/assets/brand/biotechvision-icon.svg" type="image/svg+xml">
     <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/assets/brand/favicon-16.png" type="image/png" sizes="16x16">
@@ -79,35 +14,39 @@
     <link rel="manifest" href="/assets/brand/site.webmanifest">
 </head>
 <body>
-  <nav class="nav">
-    <div class="wrap"><div class="bv-home-cluster"><a class="bv-home" href="https://biotechvision.co.uk/"><img src="/assets/brand/biotechvision-wordmark.svg" alt="BiotechVision" height="22"></a><a class="brand" href="./">Research Library</a></div>
-      <a class="back" href="https://biotechvision.co.uk/reports/">Equity reports</a>
+  <a class="skip" href="#content">Skip to research</a>
+  <header class="library-nav">
+    <div class="library-frame nav-inner">
+      <a class="library-wordmark" href="/">Biotech<span>Vision</span></a>
+      <nav class="nav-links" aria-label="Research library">
+        <a href="#articles">Articles</a>
+        <a href="/reports/">Equity reports</a>
+      </nav>
     </div>
-  </nav>
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <div class="eyebrow">Public research</div>
-        <h1>Research beyond individual companies</h1>
-        <p>Evidence-backed notes on market structure, commodities, technology and other themes. Each article states its data cut-off, sources, uncertainties and what would change the view.</p>
+  </header>
+  <main id="content" tabindex="-1">
+    <header class="library-intro">
+      <div class="library-frame">
+        <div>
+          <h1>Research library</h1>
+          <p>Evidence-backed notes on market structure, commodities, technology and other themes.</p>
+        </div>
+        <p>Each article states its data cut-off, sources, uncertainties and what would change the view.</p>
       </div>
-    </section>
-
-    <section class="listing">
-      <div class="wrap">
-        <div class="listing-head">
+    </header>
+    <div class="library-frame library-sections">
+      <section class="section" id="articles">
+        <div class="section-head">
           <h2>Articles</h2>
-          <div class="count">3 research themes · 3 El Niño monitor updates</div>
         </div>
         <div class="cards">
           <article class="card">
-            <span class="tag">Commodities · Climate</span>
-            <h2>El Niño 2026–27 commodity monitor</h2>
+            <span class="ticker">Commodities · Climate</span>
+            <h3>El Niño 2026–27 commodity monitor</h3>
             <p>The 23 October update records very strong El Niño observations and widespread Indonesian dryness. Palm and robusta sensitivity rose, but Malaysian palm stocks, robusta export availability and broad-grain buffers still prevent a commodity-shortage conclusion. The stance remains watchlist and wait for physical proof.</p>
             <div class="meta"><span>Updated 23 Oct 2026</span><span>Cut-off 14:35 BST</span><span>Sources rechecked 25 Oct</span></div>
             <div class="card-actions">
-              <a class="primary" href="el-nino-commodity-monitor-2026-10-23.html">Latest update</a>
+              <a class="link-btn primary" href="el-nino-commodity-monitor-2026-10-23.html">Latest update</a>
               <a href="el-nino-commodities-2026.html">Original v2 report</a>
               <a href="el-nino-commodity-monitor-2026-10-09.html">9 Oct monitor</a>
               <a href="el-nino-commodity-monitor-2026-09-28.html">28 Sep monitor</a>
@@ -115,30 +54,30 @@
             </div>
           </article>
           <article class="card">
-            <span class="tag">Energy · Infrastructure</span>
-            <h2>Energy Landscape Analysis: transmission framework for 2026–27</h2>
+            <span class="ticker">Energy · Infrastructure</span>
+            <h3>Energy Landscape Analysis: transmission framework for 2026–27</h3>
             <p>Tracks the shift from single-commodity exposure to a chain view across upstream, transport, conversion, and power demand. Highlights which segments are likely to reprice first and how policy execution changes relative attractiveness.</p>
             <div class="meta"><span>17 Aug 2026</span><span>Data cut-off: 17 Aug 2026</span><span>Public sources</span></div>
             <div class="card-actions">
-              <a class="primary" href="energy-landscape-analysis-2026.html">Open report</a>
+              <a class="link-btn primary" href="energy-landscape-analysis-2026.html">Open report</a>
               <a href="https://github.com/rsalek/research/blob/main/energy-landscape-analysis-2026.html">View source</a>
             </div>
           </article>
           <article class="card">
-            <span class="tag">AI Systems · Infrastructure</span>
-            <h2>Optimizing AI Systems: from silicon to useful cognitive work</h2>
+            <span class="ticker">AI Systems · Infrastructure</span>
+            <h3>Optimizing AI Systems: from silicon to useful cognitive work</h3>
             <p>A validated systems tutorial connecting inference economics, latency–throughput trade-offs, tensor shapes, sparse models, kernels, memory and interconnects to real task value. It adds a world-model and sample-efficiency framework, claim validation, reproducible benchmark protocol, and professional explanatory charts.</p>
             <div class="meta"><span>17 Aug 2026</span><span>Evidence cut-off: 17 Aug 2026</span><span>Public sources</span></div>
             <div class="card-actions">
-              <a class="primary" href="optimizing-ai-systems-2026.html">Open report</a>
+              <a class="link-btn primary" href="optimizing-ai-systems-2026.html">Open report</a>
               <a href="https://github.com/rsalek/research/blob/main/optimizing-ai-systems-2026.html">View source</a>
             </div>
           </article>
         </div>
-        <div class="note">Published research is general information, not personalised investment advice. Product availability, eligibility, costs and live prices can change; verify them in the relevant account before acting.</div>
-      </div>
-    </section>
+        <p class="research-note">Published research is general information, not personalised investment advice. Product availability, eligibility, costs and live prices can change; verify them in the relevant account before acting.</p>
+      </section>
+    </div>
   </main>
-  <footer><div class="wrap">Research Library · Public research archive</div></footer>
+  <footer class="library-footer"><div class="library-frame"><a href="/">BiotechVision home</a><a href="/reports/">Equity reports</a></div></footer>
 </body>
 </html>
