@@ -12,19 +12,29 @@
     <link rel="shortcut icon" href="/assets/brand/favicon.ico">
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png" sizes="180x180">
     <link rel="manifest" href="/assets/brand/site.webmanifest">
+  <link rel="stylesheet" href="/assets/navigation.css">
+  <script src="/assets/navigation.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to research</a>
-  <header class="library-nav">
-    <div class="library-frame nav-inner">
-      <a class="library-wordmark" href="/">Biotech<span>Vision</span></a>
-      <nav class="nav-links" aria-label="Research library">
-        <a href="#articles">Articles</a>
-        <a href="/reports/">Equity reports</a>
+  <header class="bv-header">
+    <div class="bv-header-inner">
+      <a class="bv-wordmark" href="/">Biotech<span>Vision</span></a>
+      <button type="button" class="bv-menu" aria-controls="bv-primary" aria-expanded="false" hidden>Menu</button>
+      <nav class="bv-primary" id="bv-primary" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/reports/">Reports</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/token-cost-pulse/">Token Cost Pulse</a>
+        <a href="/omics-pulse/">Omics Pulse</a>
+        <a href="/contact.html">Contact</a>
       </nav>
     </div>
   </header>
   <main id="content" tabindex="-1">
+    <nav class="bv-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Research</li></ol></nav>
     <header class="library-intro">
       <div class="library-frame">
         <div>

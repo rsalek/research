@@ -184,8 +184,29 @@ tbody tr:hover { background:var(--row-hover); }
     <link rel="manifest" href="/assets/brand/site.webmanifest">
 
   <link rel="stylesheet" href="/reports/assets/report.css">
+  <link rel="stylesheet" href="/assets/navigation.css">
+  <script src="/assets/navigation.js" defer></script>
 </head>
 <body>
+  <!-- bv-navigation:start -->
+  <header class="bv-header">
+    <div class="bv-header-inner">
+      <a class="bv-wordmark" href="/">Biotech<span>Vision</span></a>
+      <button type="button" class="bv-menu" aria-controls="bv-primary" aria-expanded="false" hidden>Menu</button>
+      <nav class="bv-primary" id="bv-primary" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/reports/">Reports</a>
+        <a href="/research/" aria-current="location">Research</a>
+        <a href="/token-cost-pulse/">Token Cost Pulse</a>
+        <a href="/omics-pulse/">Omics Pulse</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <nav class="bv-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/research/">Research</a></li><li aria-current="page">Article</li></ol></nav>
+  <!-- bv-navigation:end -->
   <header class="topbar"><div class="bv-home-cluster"><a class="bv-home" href="/"><span class="bv-report-wordmark">Biotech<span>Vision</span></span></a><div class="brand"><span class="ticker">ENSO</span><span>Weekly commodity monitor</span></div></div>
     <div class="meta">Evidence cut-off 9 October 2026, 11:27 BST · Europe/London</div>
   </header>

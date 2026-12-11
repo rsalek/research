@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { withNavigation } from "./navigation.mjs";
 
 const root = new URL("../", import.meta.url);
 const stylesheet = '<link rel="stylesheet" href="/reports/assets/report.css">';
@@ -21,5 +22,6 @@ for (const name of readdirSync(root).filter((file) => file.endsWith(".html") && 
   if (!html.includes('class="bv-home"')) {
     html = html.replace(layout === "monitor" ? /<main class="page">/ : /<body\b[^>]*>/i, (tag) => `${tag}\n  ${nav}`);
   }
+  html = withNavigation(html, "Article");
   if (html !== original) writeFileSync(path, html);
 }
