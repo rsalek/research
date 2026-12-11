@@ -1,4 +1,5 @@
 """Add new standalone research articles to the public library."""
+from datetime import date
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -49,14 +50,16 @@ def article_card(path):
     if missing:
         raise ValueError(f"{path.name} is missing article metadata: {', '.join(missing)}")
     title, summary, cutoff = (escape(value) for value in fields.values())
+    if len(cutoff) == 10 and cutoff[4] == "-":
+        cutoff = date.fromisoformat(cutoff).strftime("%d %B %Y").lstrip("0")
     url = quote(path.name)
     return f"""          <article class="card">
             <h3>{title}</h3>
+            <div class="meta"><span>Evidence cut-off {cutoff}</span></div>
             <p>{summary}</p>
-            <div class="meta"><span>Evidence cut-off: {cutoff}</span></div>
             <div class="card-actions">
-              <a class="link-btn primary" href="{url}">Open report</a>
-              <a href="https://github.com/rsalek/research/blob/main/{url}">View source</a>
+              <a class="link-btn primary" href="{url}">Read article</a>
+              <a href="https://github.com/rsalek/research/blob/main/{url}">View HTML source</a>
             </div>
           </article>"""
 
@@ -75,7 +78,7 @@ def main():
     cards = [
         article_card(path)
         for path in articles
-        if path != index and path.name not in curated
+        if path != index and path.name not in curated and not path.name.startswith("el-nino-")
     ]
     generated = "\n".join([START, *cards, END])
     rendered = before + generated + after

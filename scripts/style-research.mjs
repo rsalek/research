@@ -22,6 +22,6 @@ for (const name of readdirSync(root).filter((file) => file.endsWith(".html") && 
   if (!html.includes('class="bv-home"')) {
     html = html.replace(layout === "monitor" ? /<main class="page">/ : /<body\b[^>]*>/i, (tag) => `${tag}\n  ${nav}`);
   }
-  html = withNavigation(html, "Article");
+  html = withNavigation(html, "Article", name);
   if (html !== original) writeFileSync(path, html);
 }
